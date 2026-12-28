@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Journey | DriveLog</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">🚘 DriveLog</a>
+  <nav>
+    <a class="active" href="index.html">Start Journey</a>
+    <a href="finish.html">Complete Journey</a>
+    <a href="records.html">Records</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="tag">YOUR JOURNEY TRACKER</span>
+      <h1>Every kilometre,<br>every journey.</h1>
+      <p>Keep your car journey records organised.</p>
+    </div>
+    <div class="hero-car">🚙</div>
+  </section>
+
+  <section class="card">
+    <span class="tag">NEW RECORD</span>
+    <h2>Start a Journey</h2>
+
+    <form id="startForm">
+      <label>Initial KM Reading</label>
+      <input id="initialKm" type="number"
+        min="0" step="0.1" placeholder="Enter initial KM" required>
+
+      <div class="time-box">
+        <span>Departure Date & Time</span>
+        <strong id="clock">Loading...</strong>
+        <small>Automatically recorded when saved</small>
+      </div>
+
+      <button type="submit">Start Journey →</button>
+      <p id="startMessage"></p>
+    </form>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journey Records | DriveLog</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">🚘 DriveLog</a>
+  <nav>
+    <a href="index.html">Start Journey</a>
+    <a href="finish.html">Complete Journey</a>
+    <a class="active" href="records.html">Records</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="tag">YOUR DATABASE</span>
+      <h1>Journey Records</h1>
+      <p>All your recorded journeys in one place.</p>
+    </div>
+    <div class="hero-car">📊</div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <span>Total Trips</span>
+      <strong id="statTrips">0</strong>
+    </div>
+    <div class="stat">
+      <span>Total Distance</span>
+      <strong id="statDistance">0 KM</strong>
+    </div>
+    <div class="stat">
+      <span>Fuel Cost</span>
+      <strong id="statFuel">₹0</strong>
+    </div>
+    <div class="stat">
+      <span>Toll Charges</span>
+      <strong id="statToll">₹0</strong>
+    </div>
+  </section>
+
+  <section class="card table-card">
+    <div class="table-heading">
+      <h2>All Journeys</h2>
+      <button id="refreshBtn" class="refresh">↻ Refresh</button>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Trip ID</th>
+            <th>Initial KM</th>
+            <th>Departure</th>
+            <th>Final KM</th>
+            <th>Arrival</th>
+            <th>Distance</th>
+            <th>Fuel Cost</th>
+            <th>Toll</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="recordsBody">
+          <tr><td colspan="9">Loading records...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p id="recordsMessage"></p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Journey | DriveLog</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="logo" href="index.html">🚘 DriveLog</a>
+  <nav>
+    <a href="index.html">Start Journey</a>
+    <a class="active" href="finish.html">Complete Journey</a>
+    <a href="records.html">Records</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <span class="tag">JOURNEY TRACKER</span>
+      <h1>Journey<br>Completed?</h1>
+      <p>Enter your final readings and toll expenses.</p>
+    </div>
+    <div class="hero-car">🏁</div>
+  </section>
+
+  <section class="card">
+    <h2>Complete Journey</h2>
+
+    <form id="finishForm">
+      <label>Select Journey</label>
+      <select id="pendingTrip" required>
+        <option value="">Loading...</option>
+      </select>
+
+      <div id="tripInfo" class="time-box"></div>
+
+      <label>Final KM Reading</label>
+      <input id="finalKm" type="number"
+        min="0" step="0.1" placeholder="Enter final KM" required>
+
+      <label>Total Toll Charges (₹)</label>
+      <input id="tollCharges" type="number"
+        min="0" step="0.01" value="0" required>
+
+      <div class="time-box">
+        <span>Arrival Date & Time</span>
+        <strong id="clock">Loading...</strong>
+        <small>Automatically recorded when saved</small>
+      </div>
+
+      <button type="submit">Complete Journey →</button>
+      <p id="finishMessage"></p>
+    </form>
+  </section>
+</main>
+</body>
+</html>
